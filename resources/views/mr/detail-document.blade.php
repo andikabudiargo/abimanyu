@@ -337,9 +337,9 @@ $file4mPath = $document->file_4m_path
                     <th class="px-3 py-2 text-center border border-gray-200">Qty</th>
                     <th class="px-3 py-2 text-center border border-gray-200">Received By</th>
                     <th class="px-3 py-2 text-center border border-gray-200">Received At</th>
-                    <th class="px-3 py-2 text-center border border-gray-200">Socialized By</th>
-                    <th class="px-3 py-2 text-center border border-gray-200">Socialized At</th>
-                    <th class="px-3 py-2 text-center border border-gray-200">Evidence</th>
+                    <th class="hidden px-3 py-2 text-center border border-gray-200">Socialized By</th>
+                    <th class="hidden px-3 py-2 text-center border border-gray-200">Socialized At</th>
+                    <th class="hidden px-3 py-2 text-center border border-gray-200">Evidence</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100" id="copiesTableBody">
@@ -378,10 +378,10 @@ $file4mPath = $document->file_4m_path
                     </td>
 
                     {{-- Socialized --}}
-                    <td class="px-3 py-2 border border-gray-200 text-center">
+                    <td class="hidden px-3 py-2 border border-gray-200 text-center">
                         {{ $copy->socialized->name ?? '-' }}
                     </td>
-                    <td class="px-3 py-2 border border-gray-200 text-center">
+                    <td class="hidden px-3 py-2 border border-gray-200 text-center">
                         @if($copy->socialization_date)
                             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-green-50 text-green-700 border border-green-200">
                                 <i data-feather="check" class="w-3 h-3"></i>
@@ -397,7 +397,7 @@ $file4mPath = $document->file_4m_path
                     </td>
 
                     {{-- Evidence --}}
-                    <td class="px-3 py-2 border border-gray-200 text-center">
+                    <td class="hidden px-3 py-2 border border-gray-200 text-center">
                         @if($copy->evidence_path)
                             @php
                                 $docType  = strtolower(str_replace(' ', '_', $copy->registration->document_type ?? 'other'));

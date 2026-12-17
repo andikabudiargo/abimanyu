@@ -433,7 +433,7 @@ public function confirmSocialize(Request $request, $id)
 
     try {
         $request->validate([
-            'evidence' => 'required|file|mimes:pdf,jpg,jpeg,png|max:10240',
+            'evidence' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:10240',
         ]);
 
         $copy = DocumentCopy::with('registration')->findOrFail($id);
@@ -463,30 +463,33 @@ public function confirmSocialize(Request $request, $id)
         $docType  = strtolower(str_replace(' ', '_', $registration->document_type));
         $deptFrom = $registration->department_id ?? 0;
 
-        $destinationPath = "/home/abimany3/public_html/documents/{$docType}/{$deptFrom}";
+        $filename = null;
 
-        if (!file_exists($destinationPath)) {
-            mkdir($destinationPath, 0777, true);
+        if ($file = $request->file('evidence')) {
+            $destinationPath = "/home/abimany3/public_html/documents/{$docType}/{$deptFrom}";
+
+            if (!file_exists($destinationPath)) {
+                mkdir($destinationPath, 0777, true);
+            }
+
+            $extension = strtolower($file->getClientOriginalExtension());
+
+            $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
+            $originalName = preg_replace('/[^A-Za-z0-9_\-]/', '_', $originalName);
+            $originalName = preg_replace('/_+/', '_', $originalName);
+            $originalName = trim($originalName, '_');
+
+            $baseName = $registration->document_number . '_evidence_' . $originalName;
+            $filename = $baseName . '.' . $extension;
+
+            $i = 1;
+            while (file_exists($destinationPath . '/' . $filename)) {
+                $filename = $baseName . '(' . $i . ').' . $extension;
+                $i++;
+            }
+
+            $file->move($destinationPath, $filename);
         }
-
-        $file = $request->file('evidence');
-        $extension = strtolower($file->getClientOriginalExtension());
-
-        $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
-        $originalName = preg_replace('/[^A-Za-z0-9_\-]/', '_', $originalName);
-        $originalName = preg_replace('/_+/', '_', $originalName);
-        $originalName = trim($originalName, '_');
-
-        $baseName = $registration->document_number . '_evidence_' . $originalName;
-        $filename = $baseName . '.' . $extension;
-
-        $i = 1;
-        while (file_exists($destinationPath . '/' . $filename)) {
-            $filename = $baseName . '(' . $i . ').' . $extension;
-            $i++;
-        }
-
-        $file->move($destinationPath, $filename);
 
         $updated = DocumentCopy::where('id', $id)
             ->whereNull('socialization_date')

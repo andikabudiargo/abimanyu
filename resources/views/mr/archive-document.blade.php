@@ -62,7 +62,7 @@
     </div>
 
     {{-- ═══ KANAN: PENDING SOCIALIZATION ═══ --}}
-    <div class="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
+    <div class="hidden bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
         <div class="border-b border-gray-100 bg-gradient-to-r from-slate-50 to-white px-6 py-4 flex items-center justify-between flex-wrap gap-3">
             <div>
                 <h2 class="text-lg font-semibold text-gray-800">Pending Document Socialization</h2>
@@ -104,7 +104,7 @@
                         @csrf
                         <div class="flex items-center gap-3">
                             <div class="flex-1">
-                                <input type="file" name="evidence" required
+                                <input type="file" name="evidence"
                                     class="w-full text-sm border border-gray-300 rounded-lg px-3 py-2 bg-white file:mr-3 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-400">
                             </div>
                             <button type="submit"
@@ -295,7 +295,7 @@
             <h3 class="text-sm font-semibold text-gray-700 mb-2 text-center">Jumlah per Tipe Dokumen</h3>
             <div id="chartDocType"></div>
         </div>
-        <div>
+        <div class="hidden">
             <h3 class="text-sm font-semibold text-gray-700 mb-2 text-center">Status Sosialisasi per Jenis Dokumen</h3>
             <div id="chartSocialization"></div>
         </div>
