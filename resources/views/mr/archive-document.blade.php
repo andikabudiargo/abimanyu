@@ -783,6 +783,7 @@ document.addEventListener('DOMContentLoaded', function () {
         scrollX:true,
          drawCallback: function(settings) {
     feather.replace(); // <-- WAJIB di sini
+    this.api().columns.adjust(); // sinkronkan lebar header & body (scrollX)
 },
        ajax: {
             url: '{{ route("mr.doc.data") }}',
