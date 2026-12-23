@@ -945,7 +945,9 @@ $(document).ready(function () {
         let docNum = !$('#doc_number_input').hasClass('hidden')
             ? $('#doc_number_input').val()
             : $('#doc_number_select').val();
-        if (!docNum) { showToast('warning', 'Document number is required.'); $btn.prop('disabled', false); restoreBtn($btn); return; }
+        docNum = docNum || '';
+        const isOther = $('input[name="document_type"]:checked').val() === 'other';
+        if (!docNum && !isOther) { showToast('warning', 'Document number is required.'); $btn.prop('disabled', false); restoreBtn($btn); return; }
         formData.delete('document_number');
         formData.append('document_number', docNum);
 

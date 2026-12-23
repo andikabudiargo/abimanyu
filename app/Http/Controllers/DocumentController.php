@@ -698,8 +698,11 @@ if (!$isMR) {
 
     });
 }
-$query->whereNotNull('file_path')
-      ->where('file_path', '!=', '');
+// Obsolete tidak wajib upload file, tetap harus tampil untuk di-authorize MR
+$query->where(function ($q) {
+    $q->where('submission_type', 'Obsolete')
+      ->orWhere(fn($q2) => $q2->whereNotNull('file_path')->where('file_path', '!=', ''));
+});
 
 // =========================
 // ORDER TERBARU
@@ -1165,6 +1168,14 @@ if ($need4m && $request->hasFile('file_4m_path')) {
         $request->document_title . '_4M'
     );
 }
+
+            // Obsolete tanpa upload: pakai file dokumen aktif saat ini
+            // (kolom file_path NOT NULL & publish menimpa file_path master document)
+            if ($request->submission_type === 'Obsolete' && !$fileName) {
+                $current = $this->byNumberOrTitle(Document::class, $request->document_number, $request->document_title)->first();
+                $fileName   = $current->file_path ?? null;
+                $file4mName = $file4mName ?: ($current->file_4m_path ?? null);
+            }
 
             // =========================
             // 7. INSERT
