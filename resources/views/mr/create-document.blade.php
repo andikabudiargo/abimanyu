@@ -557,7 +557,7 @@ textarea.f-input { resize: vertical; }
                     </div>
 
                     {{-- 4M question lives here so the file upload can conditionally appear in Step 3 --}}
-                    <div style="padding: 12px; border: 1px solid #e5e7eb; border-radius: 4px; background: #fafafa; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                    <div id="need4mGroup" style="padding: 12px; border: 1px solid #e5e7eb; border-radius: 4px; background: #fafafa; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
                         <div>
                             <p class="text-xs font-medium text-gray-700">4M Attachment Required?</p>
                             <p class="text-xs text-gray-400 mt-0.5">Man, Machine, Material, Method analysis</p>
@@ -651,8 +651,8 @@ textarea.f-input { resize: vertical; }
                         File Upload
                     </p>
 
-                    {{-- Main document file --}}
-                    <div>
+                    {{-- Main document file (hidden for Obsolete) --}}
+                    <div id="mainFileGroup">
                         <label class="f-label">Document File <sup>*</sup></label>
                         <div class="drop-zone" id="mainZone" onclick="document.getElementById('file').click()">
                             <input type="file" name="file_path" id="file" accept=".xlsx,.pdf,.docx">
@@ -947,12 +947,13 @@ function validateStep3() {
         $('#department').one('change', function () { $(this).removeClass('dept-required'); });
         return false;
     }
-    if (!document.getElementById('file').files[0]) {
+    const isObsolete = $('input[name="submission_type"]:checked').val() === 'Obsolete';
+    if (!isObsolete && !document.getElementById('file').files[0]) {
         showToast('warning', 'Please upload the document file.'); return false;
     }
     // 4M file required only when Yes is checked
     const need4m = $('input[name="need_4m"]:checked').val();
-    if (need4m === '1' && !document.getElementById('file_4m').files[0]) {
+    if (!isObsolete && need4m === '1' && !document.getElementById('file_4m').files[0]) {
         showToast('warning', '4M attachment is required when 4M is set to Yes.'); return false;
     }
     return true;
@@ -1075,6 +1076,12 @@ function applySubmissionTypeLogic(subType) {
         'hidden',
         isRev || currentType !== 'other'
     );
+
+    // Obsolete: no document upload needed
+    const isObs = subType === 'Obsolete';
+    $('#mainFileGroup').toggleClass('hidden', isObs);
+    $('#need4mGroup').toggle(!isObs);
+    if (isObs) $('#need4m_no').prop('checked', true).trigger('change');
 
     updateNumUI();
 }

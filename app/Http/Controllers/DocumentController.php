@@ -1078,9 +1078,11 @@ $actionButtons .= '</div></div></div>';
                 'document_type'   => 'required',
                 'submission_type' => 'required',
                 'document_title'  => 'required',
-               'file_path'       => 'required|file|max:10240',
+               'file_path'       => $request->submission_type === 'Obsolete'
+    ? 'nullable|file|max:10240'
+    : 'required|file|max:10240',
 'need_4m'         => 'required|boolean',
-'file_4m_path'    => $need4m
+'file_4m_path'    => ($need4m && $request->submission_type !== 'Obsolete')
     ? 'required|file|max:10240'
     : 'nullable|file|max:10240',
             ]);
